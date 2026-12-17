@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #10131B; --bg2: #171C27; --text: #FFFFFF; --muted: #A7ACB8;
+  --gold: #D4B477; --purple: #8171C5; --line: rgba(255,255,255,.1); --on-gold: #10131B;
+  color-scheme: dark;
+}
+:root[data-theme='light'] {
+  --bg: #F7F5F0; --bg2: #FFFFFF; --text: #10131B; --muted: #4F5563;
+  --gold: #8A6A25; --purple: #5B4AA8; --line: rgba(16,19,27,.14); --on-gold: #FFFFFF;
+  color-scheme: light;
+}
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--bg); color: var(--text); font-family: Inter, 'Hind Siliguri', sans-serif; -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-5; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-200 active:scale-[.97]; }
+  .btn-primary { @apply btn bg-gold text-onGold hover:brightness-110; }
+  .btn-ghost { @apply btn border border-line text-ink hover:border-gold hover:text-gold; }
+  .card { @apply rounded-2xl border border-line bg-bg2; }
+  .field { @apply w-full rounded-xl border border-line bg-bg px-4 py-3 text-sm text-ink placeholder:text-muted focus:border-gold; }
+}
